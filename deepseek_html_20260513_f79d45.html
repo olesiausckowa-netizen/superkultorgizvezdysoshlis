@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Договор Напарников | Северный сезон 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* легкий эффект "документа", но текст можно выделить */
+        }
+
+        body {
+            background: radial-gradient(ellipse at 30% 40%, #0a0f2a, #030617);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Inter', 'Poppins', system-ui, -apple-system, 'Playfair Display', 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* звездный фон — мерцающие звезды (анимированные) */
+        .star-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #FFD966;
+            border-radius: 50%;
+            box-shadow: 0 0 8px 2px rgba(255, 217, 102, 0.8);
+            opacity: 0.6;
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% {
+                opacity: 0.2;
+                transform: scale(1);
+                box-shadow: 0 0 2px #ffd966;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+                box-shadow: 0 0 12px 3px #ffcd4a;
+            }
+        }
+
+        /* контейнер-договор — стекло с темно-синим оттенком */
+        .contract-card {
+            position: relative;
+            z-index: 2;
+            max-width: 880px;
+            width: 100%;
+            background: rgba(6, 16, 38, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 217, 102, 0.4);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(255, 210, 90, 0.1) inset;
+            padding: 2rem 1.8rem;
+            transition: all 0.2s ease;
+        }
+
+        /* заголовок главный */
+        .title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 2px;
+            color: #FFE9A7;
+            text-shadow: 0 0 10px #FFB347, 0 2px 5px #00000040;
+            border-bottom: 2px dashed #FFD966;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.8rem;
+            font-family: 'Playfair Display', 'Georgia', serif;
+        }
+
+        /* подпись "Я, суперкульторг ..." */
+        .intro {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 6px solid #FFD966;
+            padding: 1rem 1.2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #FEF7E6;
+            line-height: 1.4;
+        }
+
+        /* все блоки правил */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #FFE3A4;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 4px solid #FFD966;
+            padding-left: 15px;
+        }
+
+        .rules-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .rule-badge {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #FCEABB;
+            border: 1px solid rgba(255, 217, 102, 0.5);
+            transition: 0.2s;
+        }
+
+        .list-vertical {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            list-style-type: none;
+        }
+
+        .list-vertical li {
+            margin-bottom: 0.65rem;
+            padding-left: 1.2rem;
+            position: relative;
+            color: #F2E6C9;
+            font-size: 1rem;
+            font-weight: 450;
+        }
+
+        .list-vertical li::before {
+            content: "★";
+            color: #FFD966;
+            position: absolute;
+            left: -4px;
+            top: 0;
+            font-size: 1rem;
+            text-shadow: 0 0 4px gold;
+        }
+
+        .warning-block {
+            background: rgba(255, 100, 70, 0.12);
+            border-left: 5px solid #FFB347;
+            padding: 1rem 1.4rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+            color: #FFE2B5;
+        }
+
+        .warning-block strong {
+            color: #FFC857;
+        }
+
+        .highlight {
+            background: #FFD96620;
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            font-style: italic;
+            font-weight: 500;
+            border: 1px solid #ffd96660;
+            margin: 1.5rem 0;
+            color: #FFF1CF;
+        }
+
+        .signature-area {
+            text-align: center;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .sign-btn {
+            background: linear-gradient(135deg, #FFD966, #FFB347);
+            border: none;
+            padding: 1rem 2.8rem;
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            border-radius: 60px;
+            color: #0a1a2e;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #8B5A2B;
+            transition: 0.08s linear;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sign-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 #8B5A2B;
+        }
+
+        /* интерактивный фидбек после подписи */
+        .signature-feedback {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffeaab;
+            background: #030b1dcc;
+            padding: 12px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .glow-name {
+            text-shadow: 0 0 6px #FFD966;
+            color: #FFE6A3;
+            font-weight: 800;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #BBC4E0;
+            margin-top: 2rem;
+            border-top: 1px dashed #ffd96640;
+            padding-top: 1rem;
+        }
+
+        /* адаптивность */
+        @media (max-width: 650px) {
+            .contract-card {
+                padding: 1.3rem;
+            }
+            .title {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .sign-btn {
+                font-size: 1.3rem;
+                padding: 0.7rem 1.6rem;
+            }
+            .rule-badge {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* анимация появления звезд + кастомные стикеры */
+        button {
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="star-bg" id="starsContainer"></div>
+
+    <div class="contract-card">
+        <div style="text-align: center;">
+            <div class="title">⚜️ ДОГОВОР НАПАРНИКОВ ⚜️</div>
+        </div>
+
+        <div class="intro">
+            📜 Я, <span class="glow-name">суперкульторг смены 1-го Северного летнего сезона 2026 года</span>, 
+            соглашаюсь с нижеперечисленными правами и обязанностями как напарник 
+            для моих любимых других двух напарников, прописанных в данном договоре.
+        </div>
+
+        <!-- Как мы работаем -->
+        <div class="section">
+            <div class="section-title">✨ Как мы работаем:</div>
+            <div class="rules-grid">
+                <div class="rule-badge">📌 распределяем задачи, а не читаем мысли друг друга</div>
+                <div class="rule-badge">⚠️ предупреждаем о проблемах заранее</div>
+                <div class="rule-badge">🦸 не геройствуем в одиночку</div>
+                <div class="rule-badge">📢 если взяли задачу — сообщаем о статусе, относимся ответственно, а не исчезаем в закат</div>
+                <div class="rule-badge">⏳ верим в существование дедлайнов</div>
+            </div>
+        </div>
+
+        <!-- Мы НЕ -->
+        <div class="section">
+            <div class="section-title">⛔ Мы НЕ:</div>
+            <ul class="list-vertical">
+                <li>кричим друг на друга;</li>
+                <li>работаем без структуры;</li>
+                <li>принимаем тяжелые наркотики;</li>
+                <li>стесняемся и боимся проявляться;</li>
+                <li>становимся ЧСВ;</li>
+                <li>копим обиды молча.</li>
+            </ul>
+        </div>
+
+        <!-- Мы ДА -->
+        <div class="section">
+            <div class="section-title">✅ Мы ДА:</div>
+            <ul class="list-vertical">
+                <li>обсуждаем всё спокойно и напрямую;</li>
+                <li>поддерживаем друг друга;</li>
+                <li>даём возможность высказаться;</li>
+                <li>распределяем роли и задачи;</li>
+                <li>честны и открыты друг с другом;</li>
+                <li>работаем и включаемся в работу все.</li>
+            </ul>
+        </div>
+
+        <!-- Если кто-то перегружен... -->
+        <div class="warning-block">
+            <strong>🌙 Если кто-то:</strong> перегружен, устал, хочет всё бросить, начинает тревожиться,<br>
+            <strong>✨ то остальные:</strong> помогают выдохнуть и разобраться; подхватывают часть нагрузки; напоминают, что мы в этом вместе.
+        </div>
+
+        <!-- Запоминаем как общаться -->
+        <div class="highlight">
+            🗣️ Запоминаем как общаться:<br>
+            проблемы обсуждаем лично и сразу;<br>
+            пассивную агрессию отключаем, честность включаем.
+        </div>
+
+        <!-- Пункты подписания -->
+        <div class="section">
+            <div class="section-title">🤝 Подписывая данный договор, напарники соглашаются:</div>
+            <ul class="list-vertical">
+                <li>Раздавать сваги на смене, до и после</li>
+                <li>уважать особенности друг друга</li>
+                <li>совместно дойти до финала смены и сделать все возможное для реализации задуманной задумки</li>
+                <li>и быть рядом</li>
+            </ul>
+        </div>
+
+        <!-- Кнопка подписать + интерактив -->
+        <div class="signature-area">
+            <button class="sign-btn" id="signButton">📝 ПОДПИСАТЬ</button>
+            <div id="feedbackArea" style="min-height: 70px; margin-top: 20px;"></div>
+        </div>
+        <div class="footer-note">
+            🌟 Северное сияние договора | 1-й Северный сезон 2026 🌟
+        </div>
+    </div>
+
+    <script>
+        // Функция генерации мерцающих звезд
+        function generateStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            if (!starsContainer) return;
+            starsContainer.innerHTML = '';
+            const starCount = 220; // много звезд для атмосферы
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 3.5 + 1.2; // от 1.2px до 4.7px
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                const animDuration = Math.random() * 3 + 1.5; // от 1.5 до 4.5 сек
+                star.style.animation = `twinkle ${animDuration}s infinite alternate`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                starsContainer.appendChild(star);
+            }
+            // добавим несколько "крупных" звезд с длинным свечением
+            for (let i = 0; i < 35; i++) {
+                const bigStar = document.createElement('div');
+                bigStar.classList.add('star');
+                bigStar.style.width = `${Math.random() * 5 + 2.5}px`;
+                bigStar.style.height = bigStar.style.width;
+                bigStar.style.left = `${Math.random() * 100}%`;
+                bigStar.style.top = `${Math.random() * 100}%`;
+                bigStar.style.animation = `twinkle ${Math.random() * 4 + 2}s infinite alternate`;
+                bigStar.style.opacity = '0.8';
+                bigStar.style.boxShadow = '0 0 12px 2px #FFE484';
+                starsContainer.appendChild(bigStar);
+            }
+        }
+
+        // обработка подписи с веселой интерактивной реакцией + эффекты подписи
+        function initSignature() {
+            const signBtn = document.getElementById('signButton');
+            const feedbackArea = document.getElementById('feedbackArea');
+            let isSigned = false;
+
+            // вспомогательная функция для создания эффекта "взрыв звездочек" или конфетти вокруг кнопки
+            function burstSparkles(buttonRect) {
+                // создаем 18 маленьких светящихся частиц в районе кнопки
+                for (let i = 0; i < 22; i++) {
+                    const particle = document.createElement('div');
+                    particle.style.position = 'fixed';
+                    particle.style.width = `${Math.random() * 8 + 3}px`;
+                    particle.style.height = particle.style.width;
+                    particle.style.backgroundColor = `hsl(${Math.random() * 30 + 45}, 100%, 65%)`; // золотисто-желтые оттенки
+                    particle.style.borderRadius = '50%';
+                    particle.style.boxShadow = '0 0 12px gold';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '9999';
+                    const startX = buttonRect.left + buttonRect.width / 2;
+                    const startY = buttonRect.top + buttonRect.height / 2;
+                    particle.style.left = `${startX}px`;
+                    particle.style.top = `${startY}px`;
+                    document.body.appendChild(particle);
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 140 + 60;
+                    const vx = Math.cos(angle) * velocity;
+                    const vy = Math.sin(angle) * velocity - 70;
+                    let posX = startX;
+                    let posY = startY;
+                    let opacity = 1;
+                    let life = 1;
+                    const step = () => {
+                        if (life <= 0) {
+                            if(particle && particle.remove) particle.remove();
+                            return;
+                        }
+                        posX += vx * 0.025;
+                        posY += vy * 0.025;
+                        opacity -= 0.025;
+                        life -= 0.025;
+                        particle.style.left = `${posX}px`;
+                        particle.style.top = `${posY}px`;
+                        particle.style.opacity = opacity;
+                        if (life <= 0) {
+                            if(particle && particle.remove) particle.remove();
+                        } else {
+                            requestAnimationFrame(step);
+                        }
+                    };
+                    requestAnimationFrame(step);
+                    setTimeout(() => {
+                        if(particle && particle.remove) particle.remove();
+                    }, 800);
+                }
+            }
+
+            function showFeedbackMessage(message, isSuccess = true) {
+                if (!feedbackArea) return;
+                feedbackArea.innerHTML = '';
+                const msgDiv = document.createElement('div');
+                msgDiv.className = 'signature-feedback';
+                msgDiv.style.animation = 'twinkle 0.6s ease-out';
+                msgDiv.innerHTML = message;
+                feedbackArea.appendChild(msgDiv);
+                setTimeout(() => {
+                    if(msgDiv && msgDiv.remove) msgDiv.style.opacity = '0.7';
+                }, 4000);
+            }
+
+            function signEffect() {
+                if (isSigned) {
+                    showFeedbackMessage('✍️ Ты уже подписал договор! Напарники навечно ✨', false);
+                    // дополнительный визуальный фидбек — небольшие звездочки всё равно приятно
+                    const btnRect = signBtn.getBoundingClientRect();
+                    burstSparkles(btnRect);
+                    return;
+                }
+                // подписание
+                isSigned = true;
+                // меняем текст кнопки на "ПОДПИСАНО"
+                signBtn.innerHTML = '✓ ПОДПИСАНО ✓';
+                signBtn.style.background = "linear-gradient(135deg, #c0b15f, #9e7b3a)";
+                signBtn.style.cursor = "default";
+                signBtn.style.boxShadow = "0 5px 0 #5e3a1f";
+                // эффект искр
+                const btnPos = signBtn.getBoundingClientRect();
+                burstSparkles(btnPos);
+                
+                // основной текст с именем суперкульторга + имена напарников динамичные (можно выдумать)
+                showFeedbackMessage('🌟 ДОГОВОР ПОДПИСАН! 🌟<br> Суперкульторг и двое напарников скрепили союз. Да пребудет с нами сваги, поддержка и звездный путь! ✨🚀', true);
+                
+                // дополнительно: добавить временную плашку с именами напарников (еще интерактив)
+                const fakeNames = document.createElement('div');
+                fakeNames.style.position = 'fixed';
+                fakeNames.style.bottom = '20px';
+                fakeNames.style.right = '20px';
+                fakeNames.style.backgroundColor = '#03091fe0';
+                fakeNames.style.backdropFilter = 'blur(12px)';
+                fakeNames.style.padding = '0.6rem 1.2rem';
+                fakeNames.style.borderRadius = '2rem';
+                fakeNames.style.border = '1px solid #FFD966';
+                fakeNames.style.color = '#FFEFBF';
+                fakeNames.style.fontSize = '0.85rem';
+                fakeNames.style.fontWeight = 'bold';
+                fakeNames.style.zIndex = '1000';
+                fakeNames.style.fontFamily = 'monospace';
+                fakeNames.innerHTML = '🤝 Подписанты: ✨ Superculthor G. ✨ + Лиссента 🌙 + Арктур 🔥';
+                document.body.appendChild(fakeNames);
+                setTimeout(() => {
+                    fakeNames.style.opacity = '0';
+                    fakeNames.style.transition = 'opacity 1.5s';
+                    setTimeout(() => fakeNames.remove(), 1800);
+                }, 5000);
+                
+                // обновим локальное хранилище но чисто для веселья, сделаем эффект "письмо договора сохранилось"
+                localStorage.setItem('northContractSigned', 'true');
+                // добавим звездный флешморг
+                const flash = document.createElement('div');
+                flash.style.position = 'fixed';
+                flash.style.top = 0;
+                flash.style.left = 0;
+                flash.style.width = '100%';
+                flash.style.height = '100%';
+                flash.style.backgroundColor = 'rgba(255,215,0,0.2)';
+                flash.style.pointerEvents = 'none';
+                flash.style.zIndex = '9998';
+                flash.style.transition = 'opacity 0.8s';
+                document.body.appendChild(flash);
+                setTimeout(() => {
+                    flash.style.opacity = '0';
+                    setTimeout(() => flash.remove(), 900);
+                }, 250);
+            }
+            
+            signBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                signEffect();
+            });
+            
+            // бонус: hover на кнопку создает эффект свечения
+            signBtn.addEventListener('mouseenter', () => {
+                if (!isSigned) {
+                    signBtn.style.transform = 'scale(1.02)';
+                    signBtn.style.filter = 'drop-shadow(0 0 8px #FFD966)';
+                }
+            });
+            signBtn.addEventListener('mouseleave', () => {
+                signBtn.style.transform = 'scale(1)';
+                signBtn.style.filter = 'drop-shadow(0 0 2px #ffb347)';
+            });
+        }
+        
+        // чтобы звезды динамически пересоздавались при ресайзе (легкий фикс)
+        window.addEventListener('resize', () => {
+            // просто регенерируем звезды, чтобы они не сбивались пропорционально, но сохраним оригинал
+            generateStars();
+        });
+        
+        // инициализация фона и договора
+        generateStars();
+        initSignature();
+
+        // добавим пару интерактивных элементов при клике на любую заповедь (необязательно)
+        // но для доп. эффекта: по клику на раздел "Мы НЕ" или "Мы ДА" маленькое мерцание (легкий юмор)
+        const allListItems = document.querySelectorAll('.list-vertical li, .rule-badge');
+        allListItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                // легкий эффект "звездная пыль"
+                const rect = item.getBoundingClientRect();
+                const starParticle = document.createElement('div');
+                starParticle.style.position = 'fixed';
+                starParticle.style.left = `${rect.left + rect.width/2}px`;
+                starParticle.style.top = `${rect.top + rect.height/2}px`;
+                starParticle.style.width = '8px';
+                starParticle.style.height = '8px';
+                starParticle.style.backgroundColor = '#ffdd88';
+                starParticle.style.borderRadius = '50%';
+                starParticle.style.boxShadow = '0 0 16px gold';
+                starParticle.style.pointerEvents = 'none';
+                starParticle.style.zIndex = '9999';
+                document.body.appendChild(starParticle);
+                setTimeout(() => {
+                    starParticle.style.transition = 'all 0.4s';
+                    starParticle.style.opacity = '0';
+                    starParticle.style.transform = 'scale(2)';
+                    setTimeout(() => starParticle.remove(), 400);
+                }, 10);
+            });
+        });
+
+        // Также сделаем для всего договора чувство "космической магии": при наведении на карточку мягкое свечение границы
+        const card = document.querySelector('.contract-card');
+        if(card) {
+            card.addEventListener('mousemove', (e) => {
+                const rectCard = card.getBoundingClientRect();
+                const x = ((e.clientX - rectCard.left) / rectCard.width) * 100;
+                const y = ((e.clientY - rectCard.top) / rectCard.height) * 100;
+                card.style.borderImage = `radial-gradient(circle at ${x}% ${y}%, #ffdb7e20, #0f1a3e) 1`;
+                card.style.borderImageSlice = '1';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderImage = 'none';
+                card.style.border = '1px solid rgba(255, 217, 102, 0.4)';
+            });
+        }
+    </script>
+</body>
+</html>
